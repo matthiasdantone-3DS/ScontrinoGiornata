@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scontrino della Giornata</title>
+  <meta name="description" content="A fine giornata stampa lo scontrino di quello che hai fatto: passi, tempo su compiti e app, spese e codice a barre.">
+  <meta name="theme-color" content="#efe9dd">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="salta" href="#inserimento">Vai ai dati</a>
+
+  <header class="testata">
+    <div class="marchio">
+      <span class="logo" aria-hidden="true">🧾</span>
+      <div>
+        <h1>Scontrino della Giornata</h1>
+        <p class="sottotitolo">Passi, tempo e spese di oggi, come su uno scontrino.</p>
+      </div>
+    </div>
+
+    <label class="campo-data">
+      <span>Giorno</span>
+      <input type="date" id="input-data">
+    </label>
+  </header>
+
+  <main class="layout">
+    <section class="pannello" id="inserimento" aria-labelledby="titolo-inserimento">
+      <h2 id="titolo-inserimento">Inserisci la giornata</h2>
+
+      <div class="blocco">
+        <label class="etichetta" for="input-passi">Passi di oggi</label>
+        <div class="riga-input">
+          <input type="number" id="input-passi" min="0" max="200000" step="1" inputmode="numeric" placeholder="0" aria-describedby="aiuto-passi">
+          <span class="unita">passi</span>
+        </div>
+        <p class="aiuto" id="aiuto-passi">I passi del telefono o dell&rsquo;orologio.</p>
+      </div>
+
+      <div class="blocco">
+        <h3>Compiti e app</h3>
+        <form id="form-attivita" class="riga-form" novalidate>
+          <input type="text" id="attivita-nome" maxlength="40" placeholder="Es. Matematica" aria-label="Nome dell&rsquo;attività" autocomplete="off">
+          <input type="number" id="attivita-minuti" min="1" max="1440" step="1" inputmode="numeric" placeholder="Min" aria-label="Minuti">
+          <button class="btn btn-aggiungi" type="submit">Aggiungi</button>
+        </form>
+        <ul id="lista-attivita" class="lista"></ul>
+        <p class="totale-riga">Tempo totale: <strong id="totale-tempo">0 min</strong></p>
+      </div>
+
+      <div class="blocco">
+        <h3>Spese</h3>
+        <form id="form-spesa" class="riga-form" novalidate>
+          <input type="text" id="spesa-nome" maxlength="40" placeholder="Es. Panino" aria-label="Descrizione della spesa" autocomplete="off">
+          <input type="text" id="spesa-importo" inputmode="decimal" placeholder="€ 0,00" aria-label="Importo in euro">
+          <button class="btn btn-aggiungi" type="submit">Aggiungi</button>
+        </form>
+        <ul id="lista-spese" class="lista"></ul>
+        <p class="totale-riga">Totale spese: <strong id="totale-spese">0,00&nbsp;€</strong></p>
+      </div>
+
+      <div class="blocco riepilogo">
+        <div><span>Passi</span><strong id="riep-passi">0</strong></div>
+        <div><span>Minuti</span><strong id="riep-minuti">0</strong></div>
+        <div><span>Speso</span><strong id="riep-spese">0,00&nbsp;€</strong></div>
+      </div>
+    </section>
+
+    <aside class="pannello pannello-scontrino" aria-labelledby="titolo-scontrino">
+      <div class="barra-scontrino">
+        <h2 id="titolo-scontrino">Il tuo scontrino</h2>
+        <div class="azioni">
+          <button class="btn" id="btn-scarica" type="button">Scarica immagine</button>
+          <button class="btn btn-fantasma" id="btn-condividi" type="button">Condividi</button>
+        </div>
+      </div>
+
+      <div class="supporto">
+        <article class="scontrino" id="scontrino" aria-live="polite" aria-label="Anteprima dello scontrino"></article>
+      </div>
+
+      <p class="aiuto centro">I dati restano su questo dispositivo. Nessun account, nessun invio in rete.</p>
+    </aside>
+  </main>
+
+  <section class="storico" aria-labelledby="titolo-storico">
+    <div class="barra-storico">
+      <h2 id="titolo-storico">Giornate salvate</h2>
+      <p class="aiuto">Salvate in <abbr title="memoria locale del browser">localStorage</abbr>.</p>
+    </div>
+    <ul id="lista-storico" class="lista-storico"></ul>
+    <p class="vuoto" id="storico-vuoto">Ancora nessuna giornata salvata. Inserisci i dati e comparirà qui.</p>
+  </section>
+
+  <footer class="piede">
+    <p>Fatto per Matthias Dantone &middot; Istituto Tecnico Buonarroti, Trento</p>
+  </footer>
+
+  <div class="avviso" id="avviso" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/barcode.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
